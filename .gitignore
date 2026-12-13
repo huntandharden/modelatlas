@@ -1,0 +1,10 @@
+Donanim-*.json
+ModelAtlas-*.json
+!ModelAtlas-catalog.json
+*.csv
+*.gguf
+*.safetensors
+*.dpapi
+*.key
+.env
+__pycache__/

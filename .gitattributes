@@ -1,0 +1,5 @@
+# Keep published files byte-identical to the signed distribution.
+* -text
+*.zip binary
+*.png binary
+*.sig binary
