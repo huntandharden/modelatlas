@@ -3,3 +3,9 @@
 *.zip binary
 *.png binary
 *.sig binary
+/Model-Atlasi.html linguist-generated
+/downloads/** -linguist-detectable
+/dogrula.py -linguist-detectable
+/index.html linguist-documentation
+/tr.html linguist-documentation
+/assets/** linguist-documentation
