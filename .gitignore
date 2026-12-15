@@ -8,3 +8,15 @@ ModelAtlas-*.json
 *.key
 .env
 __pycache__/
+
+# Local builds and acceptance test output
+/src/Model-Atlasi.html
+/src/*-rc.png
+/src/windows/sdk/
+/src/windows/app.html
+/src/windows/hash.h
+/src/windows/*.res
+/src/windows/*.obj
+/src/windows/*.exe
+/src/windows/isolated test */
+/src/windows/preview.png

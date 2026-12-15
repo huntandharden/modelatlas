@@ -41,7 +41,7 @@ Windows uygulaması Microsoft Defender SmartScreen içerir. WebView2, Microsoft�
 
 ZIP, imzası ve güvendiğiniz proje anahtarını aynı dizine koyun. SPKI DER SHA-256 parmak izi `1a152142f180aacf3508d5d66fc8200155ac12ec2918b1fc329682531187f717`.
 
-[Model-Atlasi.zip](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip) · [Model-Atlasi.zip.sig](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip.sig) · [ModelAtlas-public.pem](https://huntandharden.github.io/modelatlas/ModelAtlas-public.pem)
+[Model-Atlasi.zip](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip) · [Model-Atlasi.zip.sig](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip.sig) · [ModelAtlas-public.pem](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-public.pem)
 
 ```sh
 openssl dgst -sha256 -verify ModelAtlas-public.pem -signature Model-Atlasi.zip.sig Model-Atlasi.zip
