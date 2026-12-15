@@ -1,0 +1,116 @@
+header .wrap{width:auto;max-width:1700px;padding:0 30px;height:64px}
+.layout{display:grid;grid-template-columns:226px minmax(0,1fr);max-width:1700px;margin:0 auto;min-height:calc(100vh - 64px)}
+.layout main.wrap{min-width:0;width:auto;max-width:none;margin:0;padding:0 clamp(18px,2.25vw,42px)}
+#rail{background:white;border-right:1px solid var(--line)}
+#menu{position:sticky;top:0;max-height:100vh;overflow:auto;padding:9px 12px 24px}
+#menu small{letter-spacing:1.5px;font-weight:650;font-size:10px;margin:20px 13px 9px}
+#menu button{color:var(--soft);border:0;border-radius:8px;justify-content:flex-start;width:100%;background:transparent;gap:11px;padding:0 11px;margin:3px 0;font-size:14px;min-height:40px;white-space:nowrap;font-weight:550}
+#menu button:hover,#menu button[aria-pressed=true]{background:#e4f6f1;color:#066d61}
+#menu button[aria-pressed=true]{font-weight:650}
+.title{margin:22px 0 17px}
+h1{font-size:28px}
+.hardware{padding:16px 0;margin-bottom:19px}
+.hardware>div{padding:0 15px;gap:11px}
+.hardware b{font-size:15px}
+.hardware i{width:37px;height:37px}
+#studio{display:grid;gap:18px;min-width:0}
+.hero{position:relative;background:linear-gradient(115deg,#0e293e 20%,#113953 65%,#10565e);border-radius:16px;overflow:hidden;color:#fff;padding:29px 32px;min-height:218px;display:flex;align-items:center}
+.hero>div{position:relative;z-index:1;width:68%}
+.hero small{letter-spacing:1.2px;font-weight:600;font-size:11px;color:#81e6cc}
+.hero h2{font-size:clamp(24px,2.1vw,36px);letter-spacing:-.85px;margin:10px 0}
+.hero p{color:#c3d5e4}
+.hero .links{margin-top:22px}
+.hero .stack{position:absolute;right:-1%;top:0;height:100%;width:38%}
+.hero .links button{background:transparent;border-color:#ffffff40;color:white}
+.hero .links button:first-child{background:#93efd6;color:#133c42;border:0}
+.hero .links button:hover{background:#e8ffff;color:#10263b}
+.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sectionTitle h2{font-size:20px;margin-top:4px}
+.tasks .task{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;text-align:left;gap:13px;padding:19px;min-height:114px}
+.task i:first-child{background:#e6f6f2;color:#087768;width:40px;height:40px;border-radius:11px}
+.task:nth-child(3n+2) i:first-child{background:#ebf1fc;color:#315fa0}
+.task:nth-child(3n) i:first-child{background:#f1edfd;color:#6d56a4}
+.task b{font-size:16px;letter-spacing:-.25px}
+.task small{margin-top:6px;line-height:1.45}
+.task i:last-child{color:#7992a7}
+.homepick,.target{display:flex;gap:22px;padding:18px 22px;align-items:center}
+.homepick>div:first-child{min-width:170px}
+.homepick>div:nth-child(2){flex:1}
+.homepick b{display:block;margin:4px 0;font-size:17px}
+.target label{min-width:0;flex:1}
+.target label:first-child{flex:2}
+.target .pill{margin-top:19px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{padding:22px;min-width:0;overflow-wrap:anywhere}
+.box h2{font-size:20px;margin-bottom:16px}
+.box .note,.box .warn{margin:14px 0}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.links button{height:auto;padding:8px 12px;font-size:13px}
+.fact{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
+.fact span{color:var(--soft);flex-shrink:0;max-width:47%}
+.fact b{text-align:right;min-width:0}
+.fact button{display:inline-flex;min-height:29px;margin:0 0 0 8px;font-size:13px}
+.inputgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:14px 0;align-items:end}
+.box .metrics strong{font-size:20px;overflow-wrap:anywhere}
+.box .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hash{padding:12px 0}
+.hash label,.box input[type=file]{margin-top:12px}
+.hash [role=status],#sampleResult,#quoteError,#diskTest{font-size:13px;color:var(--teal);margin-top:6px}
+.simple .duo .variant,.simple .duo h3{display:none}
+.box .scroll table{min-width:625px}
+#sampleResult button{width:100%;white-space:normal;padding:8px}
+.dark .task i:first-child{background:var(--muted);color:var(--teal)}
+[data-level="0"] #models details,[data-level="0"] #models .variant,[data-level="0"] #detail h3,[data-level="0"] #models .tip{display:none}
+@media(min-width:1101px) and (max-width:1360px){
+.grid{grid-template-columns:minmax(0,1fr) 342px}
+#detail{padding:16px}
+.tabs{padding:10px;gap:1px}
+.tabs button{font-size:12px;padding:0 6px}
+.hardware i{display:none}
+.tasks .task{padding:14px;gap:9px}
+.row{padding-inline:12px;gap:6px;font-size:14px}
+.scenarioTitle{flex-wrap:wrap}
+.config{flex-shrink:1;flex-wrap:wrap}
+}
+@media(max-width:1100px){
+.layout{display:block}
+#rail{border:0;border-bottom:1px solid var(--line)}
+#menu{display:flex;gap:4px;padding:7px 15px;scrollbar-width:thin}
+#menu small{display:none}#menu button{width:auto;margin:0;min-height:35px}
+.tasks .task{padding:13px;grid-template-columns:32px auto;gap:11px}
+.task i:last-child{display:none}
+.task i:first-child{width:32px;height:32px}
+}
+@media(max-width:850px){
+.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo{grid-template-columns:1fr}
+.target,.homepick{flex-wrap:wrap;gap:12px}
+.target label:first-child{flex-basis:100%}
+.hero{padding:22px}.hero>div{width:80%}
+.hero .stack{opacity:.4}
+.inputgrid,.box .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:610px){
+.layout main.wrap{padding-inline:13px}
+header .wrap{padding:7px 12px;height:auto}
+#studio{gap:13px}
+#menu{padding:6px}
+#menu button{font-size:13px}
+.tasks{grid-template-columns:1fr;gap:9px}
+.tasks .task{min-height:76px}
+.task b{font-size:15px}.task small{margin-top:3px}
+.homepick,.box,.target{padding:15px}
+.homepick>div{flex-basis:100%!important}
+.target .pill{margin-top:0}
+.hero .stack{display:none}.hero>div{width:100%}
+.hero{padding:18px}.hero small{font-size:10px}.hero h2{font-size:24px}
+.inputgrid{grid-template-columns:1fr}
+.fact{font-size:13px}
+.box .metrics strong{font-size:16px}
+}
+@media print{
+header,#rail,.title,.hardware,.target,.links,footer{display:none!important}
+.layout,#studio{display:block}.box{border:none;padding:0;box-shadow:none}
+html.dark,html.dark *{background:white!important;color:#111!important}
+.fact{break-inside:avoid;padding:8px 0}
+}

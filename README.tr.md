@@ -1,30 +1,34 @@
-# ModelAtlas
+# ModelAtlas 2.0 RC1
 
-**Bu bilgisayarda hangi yerel dil modelleri çalışır?** Modeli indirmeden önce bellek ihtiyacını öğrenebilir, farklı ekran kartlarını karşılaştırabilir ve bağlamı kısaltınca ne kadar bellek kazanacağınızı görebilirsiniz.
+İstediğiniz bağlam uzunluğunda model ekran kartınıza sığar mı? Modeli indirmeden örnek sistemi deneyin, bellek sınırını belirleyin ve donanım yükseltmelerini karşılaştırın.
 
-[**Türkçe ana sayfa**](https://huntandharden.github.io/modelatlas/tr.html) · [**Çevrimdışı ZIP**](https://github.com/huntandharden/modelatlas/raw/refs/heads/main/Model-Atlasi.zip) · [Kullanım kılavuzu](HOWTO.tr.md) · [English](README.md)
+[Uygulamayı aç](https://huntandharden.github.io/modelatlas/Model-Atlasi.html?lang=tr) · [İndirmeler](https://huntandharden.github.io/modelatlas/tr.html#downloads) · [Kılavuz](HOWTO.tr.md) · [English](README.md)
 
-## Hızlı deneme
+**Sürüm adayı.** Tarayıcı sürümüyle başlayabilirsiniz. Uygulama İngilizce açılır. Üst menüden Türkçe’yi seçin. Katalogda 61 model, 239 GGUF seçeneği ve 36 GPU profili var.
 
-1. [Uygulamayı Türkçe açın](https://huntandharden.github.io/modelatlas/Model-Atlasi.html?lang=tr) ve **Örnek sistemi incele** seçeneğini kullanın. ZIP ile çalışıyorsanız arşivi çıkarıp `Model-Atlasi.html` dosyasını açın. Sağ üstten Türkçe seçebilirsiniz.
-2. **Çalıştırabilir miyim?** bölümünde Qwen3-14B, Q4_K_M ve 8.192 token seçin. Tek oturum ve FP16 önbellekle tahmini 10,63 GiB yük, örnekteki 13,25 GiB boş VRAM'e sığar.
-3. Qwen3-32B seçin. Karma yerleşimle daha büyük bir kart arasındaki farkı **Donanım danışmanı** üzerinden inceleyin.
-4. **Donanımı düzenle** ile kendi boş RAM ve VRAM değerlerinizi girin.
+![Örnek sistemde Qwen3-14B](assets/overview-tr.png)
 
-## Kapsam
+## Bir model deneyin
 
-- 61 model, 239 GGUF seçeneği ve 36 GPU profili
-- Farklı bağlamlar, önbellek türleri ve eşzamanlı oturumlar
-- İki alternatif donanım senaryosu, NVMe planı ve maliyet hesabı
-- Yerel model üst bilgisi inceleme ve dışarıdan hız ölçümü alma
-- JSON, CSV ve yazdırma üzerinden PDF
+Qwen3-14B için Q4_K_M, 8.192 token, tek oturum ve FP16 KV önbellekle tahmini ihtiyaç **10,63 GiB**. Kullanılabilir GPU belleğini 10 GiB olarak ayarlayın, ardından danışmanın Q4 önbellek önerisini karşılaştırın. Ayarları uygulamadan önce motor desteğini kontrol edin. ModelAtlas bellek ihtiyacını tahmin eder, çıkarım çalıştırmaz.
 
-**Tüm araçlar** menüsü bütün bölümleri açar. Varsayılan dil İngilizcedir. Kayıt izni verirseniz seçili dil profilinizle birlikte saklanır.
+## İndirmeler
 
-## Gizlilik ve sınırlar
+[**Tüm paketler tek ZIP içinde**](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip) · [İmza](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip.sig) · [Doğrulama](HOWTO.tr.md#paketi-doğrula)
 
-Web sayfası GitHub Pages üzerinden yüklenir. Çevrimdışı kullanım için indirdiğiniz HTML dosyasını açın. Uygulama seçilen dosyaları yüklemez, model indirmez ve sistemin takas ayarlarını değiştirmez. İsteğe bağlı yardımcılar donanım bilgisi içeren yerel bir JSON oluşturur.
+| Platform | Dosyalar | Başlamadan önce |
+|---|---|---|
+| Tarayıcı | [HTML](https://huntandharden.github.io/modelatlas/downloads/Model-Atlasi.html) | Bilgisayara kaydedip güncel bir tarayıcıda açın. Değerleri elle girin veya JSON yükleyin. |
+| Windows x64 | [EXE](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-2.0-RC1.exe) | Taşınabilir. WebView2 gerektirir. Authenticode imzası yoktur. |
+| macOS 14+ | [ZIP](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-macOS-Universal.zip) | HTML dosyasını kullanın. Deneysel başlatıcının Mac testleri, Developer ID imzası ve noter onayı bekliyor. |
+| Linux x86_64 | [DEB](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-amd64.deb) · [AppImage](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-x86_64.AppImage) · [Flatpak](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-x86_64.flatpak) | GTK ve WebKit sistem bağımlılıkları veya Flatpak için GNOME 50 gerekir. WSL altında sınandı. |
 
-Belleğe sığma tahmini, gerçek hız veya sürücü uyumluluğu garantisi vermez. Diskten tekrar tekrar okuma çok yavaş olabilir. Model dosyaları pakete dahil değildir. Modelin lisansını kendi kaynağından kontrol edin.
+Windows uygulaması Microsoft Defender SmartScreen içerir. WebView2, Microsoft’a bilgi gönderir. Ayrıntılar için [WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy) belgesine ve [Microsoft Gizlilik Bildirimi](https://privacy.microsoft.com/privacystatement)’ne bakın.
 
-Windows üzerinde Edge, Windows ölçüm yardımcısı ve Ubuntu/WSL sınandı. Apple Silicon örnek verilerle test edildi. Fiziksel Mac ve gerçek model performansı ayrıca doğrulanmalıdır.
+## Gizlilik ve kaynak kodu
+
+Masaüstünde donanım ölçümünü kullanıcı başlatır. İçe aktarılan hızlar yalnızca koşulları eşleşen çalıştırmalara bağlanır. Paylaşmadan önce rapor önizlemesini inceleyin. Varsayılan rapor cihaz adlarını, maliyetleri ve özel ölçümleri dışarıda bırakır.
+
+İmzalı dağıtım [downloads](downloads/) dizininde. İlk test notları korunuyor. Son kontroller ve sınırlamalar için [kılavuza](HOWTO.tr.md) bakın.
+
+[Derleme adımları](src/BUILD.md) · [Kaynak kodu](src/) · [SBOM](downloads/SBOM.cdx.json)

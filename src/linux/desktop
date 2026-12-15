@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=ModelAtlas
+Comment=Offline local model planner
+Type=Application
+Icon=io.github.huntandharden.ModelAtlas
+Exec=modelatlas
+Terminal=false
+Categories=Utility;

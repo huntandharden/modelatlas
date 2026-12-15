@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HASH_HERE'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelAtlas 2.0 RC1 · Local LLM planner</title>
+<style>
+STYLES_HERE
+</style>
+</head>
+<body>
+<header><div class="wrap flex">
+<button class="brand flex" id="logo"><svg viewBox="0 0 40 36" width="38" height="34" aria-hidden="true"><path fill="currentColor" d="M0 31 12 4h6L6 31zm10 0L22 4h6L16 31zm11 0 8-18 10 18h-7l-3-6-2 6z"/></svg>ModelAtlas</button>
+<div class="offline flex"><i data-i="shield"></i>Çevrimdışı</div>
+<button id="info" aria-label="Nasıl hesaplanır?"><i data-i="help"></i><span>Nasıl hesaplanır?</span></button>
+<select id="language" aria-label="Dil / Language"><option value="en" selected>English</option><option value="tr">Türkçe</option></select>
+<button id="theme" aria-pressed="false" aria-label="Koyu tema" title="Koyu tema"><i data-i="moon"></i></button>
+<button id="export"><i data-i="save"></i>CSV indir</button>
+</div></header>
+<div class="layout">
+<aside id="rail"><nav id="menu" aria-label="ModelAtlas"></nav></aside>
+<main class="wrap">
+<div class="flex title"><div><h1>Model uyumluluğu</h1><p id="summary"></p></div><button id="edit"><i data-i="sliders"></i>Donanımı düzenle</button></div>
+<section class="hardware panel" aria-label="Donanım profili">
+<div><i data-i="gpu"></i><div><small>Ekran kartı</small><b id="gpu"></b></div></div>
+<div><i data-i="memory"></i><div><small>VRAM · boş / toplam</small><b id="vram"></b><div class="meter"><div id="vm"></div></div></div></div>
+<div><i data-i="cpu"></i><div><small>İşlemci</small><b id="cpu"></b></div></div>
+<div><i data-i="memory"></i><div><small>RAM · boş / toplam</small><b id="ram"></b><div class="meter"><div id="rm"></div></div></div></div>
+</section>
+<div id="contextBar"></div><section id="studio"></section>
+<section class="controls" aria-label="Model ayarları">
+<label>Model ara<span class="search"><i data-i="search"></i><input type="search" id="query" placeholder="Qwen, Llama, 14B…" autocomplete="off" maxlength="90"></span></label>
+<label>Kullanım amacı<select id="purpose"><option value="">Tüm amaçlar</option><option value="Genel">Genel</option><option value="Kod">Kod</option><option value="Akıl yürütme">Akıl yürütme</option></select></label>
+<label>Bağlam uzunluğu<select id="context"></select></label>
+<label>Nicemleme<select id="quant"></select></label>
+<button id="reset" title="Model ayarlarını sıfırla" aria-label="Model ayarlarını sıfırla"><i data-i="reset"></i></button>
+</section>
+<section id="compare" class="panel scenario" hidden>
+<div class="scenarioTitle"><div><h2>GPU değişirse ne kazanırım?</h2><p id="gpuHint"></p></div>
+<div class="config"><label>Alternatif ekran kartı<select id="card"></select></label><label>Diğer VRAM kullanımı (GiB)<input type="number" id="reserve" min="0" step="any" value="2.72"></label>
+<label>Ek RAM<select id="moreRam"></select></label></div></div>
+<div id="gpuReport" aria-live="polite"></div>
+</section>
+<section id="disk" class="panel scenario" hidden>
+<div class="scenarioTitle"><div><h2>NVMe ile hangi modeller denenebilir?</h2><p>GGUF dosyasını diskte tutup ağırlıkların bir kısmını gerektiğinde okuma senaryosu.</p></div>
+<div class="config"><label>Boş NVMe alanı (GiB)<input id="space" type="number" min="0" max="1048576" value="256" step="any"></label><label>Diskten okuma sınırı (GiB)<input id="spill" type="number" min="0" max="1048576" value="80" step="any"></label></div></div>
+<div id="diskReport" aria-live="polite"></div>
+</section>
+<div class="grid" id="models">
+<section class="panel results" aria-label="Model kataloğu">
+<div class="tabs flex" id="tabs"></div>
+<div class="head row"><button id="byName">Model <i data-i="sort"></i></button><button id="bySize">Bellek <i data-i="sort"></i></button><button id="byFit">Yerleşim <i data-i="sort"></i></button></div>
+<div id="rows"></div>
+<div class="foot flex"><span id="count" aria-live="polite"></span><button id="prev" aria-label="Önceki sayfa">‹</button><span id="page"></span><button id="next" aria-label="Sonraki sayfa">›</button></div>
+</section>
+<aside id="detail" class="panel"></aside>
+</div>
+<footer id="endnote"></footer>
+</main></div>
+<dialog id="choice"><div id="choiceContent"></div></dialog><div role="status" id="toast" hidden></div>
+<dialog id="hardware">
+<form id="profile">
+<div class="flex"><h2>Donanım profili</h2><button class="close" type="button" aria-label="Kapat">×</button></div>
+<p>Boş belleği Windows, macOS veya Linux sisteminizden girin. GPU kullanmayacaksanız VRAM alanlarına 0 yazın.</p>
+<label class="arch">Bellek yapısı<select id="arch"><option value="discrete">Ayrı VRAM / CPU</option><option value="shared">Birleşik bellek · Apple Silicon</option></select></label>
+<div id="deviceEntry"></div><div class="fields">
+<label>Toplam VRAM (GiB)<input id="vt" type="number" min="0" max="4096" step="any" required></label>
+<label>Boş VRAM (GiB)<input id="vf" type="number" min="0" max="4096" step="any" required></label>
+<label>Toplam RAM (GiB)<input id="rt" type="number" min="1" max="16384" step="any" required></label>
+<label>Boş RAM (GiB)<input id="rf" type="number" min="0" max="16384" step="any" required></label>
+</div>
+<p id="sharedHint" hidden>Birleşik bellekte RAM ve VRAM toplanmaz. GPU üst sınırı için Metal çalışma kümesi bütçesini girebilirsiniz. Varsayılan üst sınır toplamın %75’i ile sınırlı bir tahmindir.</p>
+<label class="file">Donanım ölçümünü yükle (.json)<input type="file" id="file" accept=".json"></label>
+<p>Ölçüm isteğe bağlıdır. Profil yalnız izin verirsen saklanır.</p>
+<div id="error" role="alert"></div>
+<div class="actions flex"><button type="button" id="original">İlk profile dön</button><button class="primary">Uygula</button></div>
+</form>
+</dialog>
+<dialog id="help">
+<div class="flex"><h2>Nasıl hesaplanır?</h2><button class="close" aria-label="Kapat">×</button></div>
+<h3>1 &nbsp; Tahmini bellek</h3>
+<p>GGUF boyutuna oturum başına KV önbelleği ve kullanılan cihaz başına 1 GiB çalışma payı eklenir. 1 GiB = 1.073.741.824 bayt. Tek oturumda bağlam, giriş ve yanıtın toplamıdır.</p>
+<code>KV bayt = 2 × katman × KV başlığı × boyut × token × oturum × (FP16 için 2, Q8_0 için 34/32, Q4_0 için 18/32)</code>
+<h3>2 &nbsp; Belleğe yerleşim</h3>
+<p>Boş RAM’in 2 GiB’ı sistem için ayrılır. Toplam ihtiyaç boş VRAM’e sığıyorsa GPU, sığmıyorsa katmanlar bölünebildiği varsayımıyla karma kullanım değerlendirilir. Karma modda GPU ve RAM tarafına ayrı ayrı 1 GiB çalışma payı ayrılır. GPU tarafı en az bir ortalama katman almalıdır. Yalnız CPU için tüm yükün kalan RAM’e sığması gerekir.</p>
+<p>Bağlam, modelin yapılandırılmış sınırını aşarsa veya seçilen GGUF sürümü katalogda yoksa model uygun sayılmaz. Kaydırmalı pencere ve önbellek sıkıştırması hesaba katılmaz. Sürücü, arka uç, yükleme anı ve katman boyutu sonuçları değiştirebilir.</p>
+<h3>3 &nbsp; Sıralama ve kaynaklar</h3>
+<p>Önce GPU, ardından karma ve CPU gelir. Her grupta önce daha büyük modeller gösterilir. Ekrandaki parametre sayıları eşitse daha az bellek isteyen öne çıkar. Bu sıralama kalite puanı vermez. Model ayrıntılarında kaynak depoları ve sürümleri bulunur. MoE modellerinde tüm uzmanlar belleğe dahil edilir.</p>
+<h3>Gizlilik</h3><p>Sayfa ağ isteği yapmaz ve model çalıştırmaz. Profil ve tercihler yalnızca izin verirsen bu tarayıcıda saklanır. Ölçüm anlıktır. Örnek profil kendi bilgisayarını temsil etmez.</p>
+</dialog>
+<noscript>Hesaplama için yerel JavaScript etkin olmalıdır.</noscript>
+<script>
+CODE_HERE
+</script>
+</body></html>

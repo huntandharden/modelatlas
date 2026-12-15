@@ -1,0 +1,9 @@
+#atlasPrint{display:none}
+@media print{body.printing>:not(#atlasPrint){display:none!important}body.printing #atlasPrint{display:block!important;color:black;background:white;overflow-wrap:anywhere}body.printing #atlasPrint *{color:black!important}}
+#sampleResult{overflow-wrap:anywhere} #sampleResult p{margin:10px 0}#previewRows{overflow-wrap:anywhere}
+.atlasstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:1px solid var(--line);border-radius:12px;padding:17px;background:var(--paper);margin:14px 0}
+.atlasstrip small,.atlasstrip strong{display:block;overflow-wrap:anywhere}.atlasstrip small{color:var(--soft);margin-bottom:6px}
+.atlasstrip strong{font-size:16px;color:var(--ink)}.atlasstrip>div:first-child strong{color:var(--accent)}
+#engineJson{max-width:100%;background:var(--base);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:9px}
+#verifyStatus,.fact b,code,.links,.note{overflow-wrap:anywhere}#atlasPrint .fact{display:flex;justify-content:space-between}
+@media(max-width:680px){.atlasstrip{grid-template-columns:1fr}.atlasstrip>div{display:flex;gap:8px;justify-content:space-between}.atlasstrip strong{font-size:13px;text-align:right}}

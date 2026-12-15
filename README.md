@@ -1,43 +1,34 @@
-# ModelAtlas
+# ModelAtlas 2.0 RC1
 
-**Which local language models will fit on your computer?** Check a model before downloading it, compare GPUs, or see how much memory you can save by shortening the context. ModelAtlas runs in a browser on Windows, macOS and Linux.
+Will a model fit on your GPU at the context length you need? Try the sample system, set a memory budget and compare upgrades before downloading any weights.
 
-[**Open ModelAtlas**](https://huntandharden.github.io/modelatlas/) · [**Download the offline ZIP**](https://github.com/huntandharden/modelatlas/raw/refs/heads/main/Model-Atlasi.zip) · [How to use it](HOWTO.md) · [Türkçe](README.tr.md)
+[Open planner](https://huntandharden.github.io/modelatlas/Model-Atlasi.html) · [Downloads](https://huntandharden.github.io/modelatlas/#downloads) · [User guide](HOWTO.md) · [Türkçe](README.tr.md)
 
-![ModelAtlas showing memory estimates for a sample system with 16 GiB of VRAM](assets/overview.png)
+**Release candidate.** Start with the browser edition. English is the default. Choose Türkçe in the header. The catalog includes 61 models, 239 GGUF variants and 36 GPU profiles.
 
-## Try it in a minute
+![Qwen3-14B on the sample system](assets/overview.png)
 
-1. Open the [planner](https://huntandharden.github.io/modelatlas/Model-Atlasi.html) and choose **Try the sample system**. To work offline, extract the ZIP and open `Model-Atlasi.html` instead.
-2. Select **Can I run it?** and choose **Qwen3-14B**, **Q4_K_M** and **8,192 tokens**. With one session and FP16 cache, the estimate is **10.63 GiB**. It fits in the sample GPU's 13.25 GiB of free memory.
-3. Switch to **Qwen3-32B**. Compare the hybrid result with a larger GPU in **Hardware advisor**. Enter actual prices and choose the spare VRAM you want to keep.
-4. Select **Edit hardware** to use your own numbers. The first screen opens in English. Choose **Türkçe** in the header to switch languages.
+## Try a model
 
-## What you can check
+With one session, Qwen3-14B at Q4_K_M, 8,192 tokens and FP16 KV cache needs an estimated **10.63 GiB**. Try a 10 GiB free GPU budget, then compare the advisor’s Q4 cache suggestion. Check runtime support before applying settings. ModelAtlas estimates memory and does not run inference.
 
-| Question | Where to look |
-| --- | --- |
-| What can I run today? | **Find a model** filters 61 models and 239 GGUF variants by task, context and memory placement. |
-| Should I upgrade my GPU? | **Hardware advisor** compares 36 GPU profiles, custom prices and VRAM headroom. |
-| Will a smaller cache help? | **Memory optimizer** compares cache formats and 1–16 concurrent sessions. |
-| What changes if I add RAM or disk space? | **What If Lab** compares two alternatives with your current configuration. **NVMe planner** estimates disk pressure. |
-| Is my own model supported? | **My model** reads compatible single-file GGUF metadata, or a Safetensors file size with a matching configuration. |
-| How fast will it run? | **Benchmarks** imports Ollama or llama-bench results. **Reports** exports the active scenario to JSON, CSV or print/PDF. |
+## Downloads
 
-Use **All tools** to reach every view. The [usage guide](HOWTO.md) covers hardware snapshots, model checks, assumptions, and troubleshooting.
+[**All builds in one ZIP**](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip) · [Signature](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip.sig) · [Verification](HOWTO.md#verify-the-package)
 
-![A dark-mode view of the GGUF catalog, memory breakdown and quantization options](assets/models.png)
+| Platform | Files | Before you start |
+|---|---|---|
+| Browser | [HTML](https://huntandharden.github.io/modelatlas/downloads/Model-Atlasi.html) | Save locally and open in a recent browser. Use manual values or import JSON. |
+| Windows x64 | [EXE](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-2.0-RC1.exe) | Portable. Requires WebView2. No Authenticode signature. |
+| macOS 14+ | [ZIP](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-macOS-Universal.zip) | Use the HTML. Experimental launcher awaits Mac tests, Developer ID and notarization. |
+| Linux x86_64 | [DEB](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-amd64.deb) · [AppImage](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-x86_64.AppImage) · [Flatpak](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-x86_64.flatpak) | System GTK and WebKit dependencies or GNOME 50 for Flatpak. Tested under WSL. |
 
-## Privacy and limitations
+The Windows app includes Microsoft Defender SmartScreen. WebView2 collects and sends information to Microsoft as described in the [WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy) documentation and the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).
 
-- You can inspect the [self-contained HTML source](Model-Atlasi.html). It includes the catalog, styles and calculations. The planner does not upload selected files, run inference, or download weights.
-- The hosted page requires a request to GitHub Pages. For fully offline use, open the downloaded HTML locally. No account, package manager or local server is needed.
-- Optional launchers write a hardware snapshot next to the app. Profile persistence requires opt-in. Check snapshots, reports and saved profiles before sharing them.
-- Memory fit is an estimate. Runtime support, performance and model quality need separate checks. Disk-backed weights may be extremely slow. No swap settings are changed.
-- The package includes a signed [checksum list](SHA256.txt). See [verification steps](HOWTO.md#verify-the-package). The signing key belongs to this project and has no independent publisher certification.
+## Privacy and source code
 
-## Version 1.0
+Device measurement on desktop requires an explicit action. Imported speeds are tied to matching run conditions. Check the report preview before sharing. The default report omits device names, costs and private measurements.
 
-The bundled catalog is a snapshot. **Calculation and sources** shows the model configuration and GGUF revision behind an estimate. The repository contains no model weights. Review each model's license at its source before use.
+The original signed distribution is in [downloads](downloads/). Its dated test notes are preserved. See the [guide](HOWTO.md) for follow-up checks and known limitations.
 
-The browser flows were tested in Edge on Windows, with helper checks on Windows and Ubuntu under WSL. Apple Silicon was simulated. Physical Mac support and real inference performance still need independent validation.
+[Build instructions](src/BUILD.md) · [Source code](src/) · [SBOM](downloads/SBOM.cdx.json)

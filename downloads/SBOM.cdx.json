@@ -1,0 +1,83 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "ModelAtlas",
+      "version": "2.0.0-rc.1",
+      "description": "Direct dependencies and build inputs. Installed system runtimes vary by platform."
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "Microsoft.Web.WebView2",
+      "version": "1.0.4370.26",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1c0dacac84b70109b3fd42f90c53a0ba942abc3a87590d7a4e0ccd86e4a06cf4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "AppImage/type2-runtime",
+      "version": "fedfad5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Go standard library",
+      "version": "1.27.4"
+    },
+    {
+      "type": "framework",
+      "name": "GTK",
+      "version": "4.10+"
+    },
+    {
+      "type": "framework",
+      "name": "WebKitGTK API",
+      "version": "6.0"
+    },
+    {
+      "type": "framework",
+      "name": "Python",
+      "version": "3.9+"
+    },
+    {
+      "type": "library",
+      "name": "PyGObject",
+      "version": "system"
+    },
+    {
+      "type": "framework",
+      "name": "GNOME Platform",
+      "version": "50"
+    },
+    {
+      "type": "framework",
+      "name": "WebView2 Evergreen",
+      "version": "system"
+    },
+    {
+      "type": "file",
+      "name": "ModelAtlas Catalog",
+      "version": "400",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7478478ef4bba6bb87fb3bec98dcfbeb540f1481820b779ff2fb831c37b64b9e"
+        }
+      ]
+    }
+  ]
+}

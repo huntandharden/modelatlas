@@ -1,54 +1,71 @@
-# ModelAtlas kullanım kılavuzu
+# ModelAtlas 2.0 RC1 · Kullanım kılavuzu
 
-[Web sitesi](https://huntandharden.github.io/modelatlas/tr.html) · [Türkçe uygulama](https://huntandharden.github.io/modelatlas/Model-Atlasi.html?lang=tr) · [English](HOWTO.md)
+[Uygulamayı aç](https://huntandharden.github.io/modelatlas/Model-Atlasi.html?lang=tr) · [İndirmeler](https://huntandharden.github.io/modelatlas/tr.html#downloads) · [Kılavuz](HOWTO.tr.md) · [English](README.md)
 
-## İlk açılış
+## Örnek sistemle başlayın
 
-[Çevrimdışı ZIP paketini](https://github.com/huntandharden/modelatlas/raw/refs/heads/main/Model-Atlasi.zip) yazma izniniz olan bir klasöre çıkarın. Yalnızca `Model-Atlasi.html` dosyasını açarak da kullanabilirsiniz. İlk açılışta sağ üstten Türkçe seçin.
+1. Örnek profili seçin. Yerel kullanım için ZIP’i çıkarıp `Model-Atlasi.html` dosyasını açın. İnternet sürümü sayfayı yüklemek için GitHub Pages’e bağlanır.
+2. **Çalıştırabilir miyim?** bölümünden modeli ve GGUF seçeneğini belirleyin. Hem soru hem yanıt için bağlam ayırın. Kartları karşılaştırmadan önce KV önbelleği ve eşzamanlı oturum sayısını seçin.
+3. **Donanım danışmanı** bölümünde kullanılabilir VRAM ile model, önbellek ve çalışma payını karşılaştırın. Daha küçük bir önbellek deneyin. Geri almak için önceki ayara dönün. Alışveriş planında aynı para birimindeki güncel teklifleri girin ve bellek payı bırakın.
+4. Boş disk alanını ayrıca kontrol edin. Motor destekliyorsa bellek eşlemeli dosya erişimiyle ağırlıkların bir bölümü NVMe üzerinden okunabilir. Fiziksel bellek kapasitesi değişmez. Sık disk erişimi üretimi yavaşlatabilir. Uygulama takas ayarlarını değiştirmez.
 
-- **Örnek sistemi incele** ile bilgisayar bilgilerinizi girmeden deneyin.
-- **Bellek değerlerini gir** ile toplam ve boş RAM ve ayrılmış VRAM değerlerini GiB olarak yazın. Yalnız CPU için iki VRAM alanına da 0 girin.
-- **Kayıtlı profilimi aç** ile daha önce dışa aktardığınız JSON’u yükleyin.
-- **Bilgisayarımı analiz et** ile isteğe bağlı yardımcıların nasıl çalıştığına bakın.
+## Ölçümler ve paylaşım
 
-Windows’ta `Baslat.cmd` dosyasına çift tıklayın. macOS ve Linux’ta klasörün içinden `sh Baslat.sh` çalıştırın. Yalnız ölçüm için `Donanim.cmd` veya `sh Donanim.sh` kullanın. Betikleri çalıştırmadan önce inceleyin. Kısıtlı sistemlerde elle giriş yapabilirsiniz.
+Windows veya Linux’ta bellek ölçümünü kendiniz başlatın ya da değerleri elle girin. Önceki sürümdeki profilleri geçişten önce dışa aktarın. Eski başlatıcılar kaldırıldı. JSON’u profil seçicisinden içe aktarın. Cihaz kayıtlarını paylaşmayın.
 
-Yardımcı aynı klasöre `Donanim-….json` yazar. Bellek ve cihaz bilgilerini, bulduğu araç isimlerini içerebilir. Başlatıcı veriyi adresin # işaretinden sonra uygulamaya iletir. Uygulama adresi temizlese de tarayıcı geçmişinde iz kalabilir.
+Performans testinde kendi çalıştırmanızın sonuçlarını içe aktarabilirsiniz. **Ölçüm koşullarını göster** ile beklenen `atlas` alanlarını inceleyin. Gerçek motor sürümü ve zaman bilgisini ekleyin. Eşleşmeyen kayıtlar referans olarak kalır. Model, dosya, işletim sistemi, önbellek veya oturum değiştiğinde karşılaştırma koşulları değişir. Eşleşme ölçümün kaynağını doğrulamaz.
 
-Windows ve Linux’ta varsa ilk NVIDIA kartı okunur. AMD, Intel ve tanınmayan kartları elle kontrol edin. WSL kendi sanal ortamını ölçer. Apple Silicon’da birleşik belleği bir kez sayın. Metal için %75 sınırı değiştirilebilir bir varsayımdır.
+JSON, CSV ve baskı önizlemesini kontrol edin. Ayrıntılı raporu yalnızca güvendiğiniz alıcılarla paylaşın. Profiller ve ham listeler cihaz bilgisi içerebilir. Profil temizliği imzalı katalog ve indirilmiş dosyaları silmez. Model lisanslarını ve sabitlenmiş kaynakları kontrol edin.
 
-## Sonucu okuyun
+## İndirmeler
 
-**Çalıştırabilir miyim?** bölümünde model, nicemleme ve bağlam seçin. Bağlam giriş ve yanıt toplamıdır. **Düzenle** ile eşzamanlı oturumu ve KV önbelleğini değiştirin.
+[**Tüm paketler tek ZIP içinde**](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip) · [İmza](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip.sig) · [Doğrulama](HOWTO.tr.md#paketi-doğrula)
 
-| Sonuç | Ne anlama gelir? |
-| --- | --- |
-| Tam GPU | Tahmini yük boş GPU belleğine sığıyor. |
-| Karma | Yükün bir bölümü RAM kullanıyor. Motorun katman paylaşımını desteklemesi gerekir. |
-| CPU | Yük sistem belleğine sığıyor. Yanıt üretimi yavaş olabilir. |
-| Uygun değil | Bağlam sınırını, boş belleği ve ilgili dosya kaydını kontrol edin. |
+| Platform | Dosyalar | Başlamadan önce |
+|---|---|---|
+| Tarayıcı | [HTML](https://huntandharden.github.io/modelatlas/downloads/Model-Atlasi.html) | Bilgisayara kaydedip güncel bir tarayıcıda açın. Değerleri elle girin veya JSON yükleyin. |
+| Windows x64 | [EXE](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-2.0-RC1.exe) | Taşınabilir. WebView2 gerektirir. Authenticode imzası yoktur. |
+| macOS 14+ | [ZIP](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-macOS-Universal.zip) | HTML dosyasını kullanın. Deneysel başlatıcının Mac testleri, Developer ID imzası ve noter onayı bekliyor. |
+| Linux x86_64 | [DEB](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-amd64.deb) · [AppImage](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-x86_64.AppImage) · [Flatpak](https://huntandharden.github.io/modelatlas/downloads/ModelAtlas-linux-x86_64.flatpak) | GTK ve WebKit sistem bağımlılıkları veya Flatpak için GNOME 50 gerekir. WSL altında sınandı. |
 
-Hesaba GGUF boyutu, oturum başına KV önbelleği ve cihaz başına 1 GiB çalışma payı katılır. Sisteme 2 GiB bırakılır. Karma hesap katmanları yaklaşık eşit büyüklükte kabul eder. **Hesap ve kaynaklar** model yapılandırmasını gösterir.
+Windows uygulaması Microsoft Defender SmartScreen içerir. WebView2, Microsoft’a bilgi gönderir. Ayrıntılar için [WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/data-privacy) belgesine ve [Microsoft Gizlilik Bildirimi](https://privacy.microsoft.com/privacystatement)’ne bakın.
 
-## Donanım ve kurulum
+## Platform kontrolleri · 2026-12-15
 
-1. Önce daha kısa bağlam, daha az oturum veya küçük bir dosya deneyin.
-2. **Donanım danışmanı** bölümünde bütçe, diğer parçalar, kart fiyatları ve boş bırakacağınız VRAM miktarını girin. Kasa, güç kaynağı ve sürücü uyumluluğunu ayrıca kontrol edin.
-3. **Senaryo karşılaştır** ile iki alternatifi karşılaştırın. Birleşik belleği artırmak, aynı Metal oranıyla başka bir cihazı simüle eder.
-4. **NVMe planı** bölümündeki örnek 256 GiB değerini değiştirin. GGUF dosyasının tamamı diske sığmalıdır. Diskten sürekli okuma çok yavaş olabilir. Uygulama disk ayırmaz.
-5. **Kurulum rehberi** tek oturum, yeterli bellek ve disk alanıyla komut önizlemesi verir. Çalıştırmadan önce dosya adını, katman sayısını ve önbellek desteğini kontrol edin.
-6. **Raporlar** bölümünden JSON, CSV veya tarayıcı üzerinden PDF alın.
+- **Windows** Windows 11’de iç test ve örnek JSON kaydı geçti. Tanılama sürümü ve boş bir WebView2 sayfası SmartScreen’e bağlandı. Ağ izolasyonu garantisi yoktur.
+- **Linux** DEB ve AppImage için Python 3.9+, PyGObject, GTK 4.10+ ve WebKitGTK 6.0 bağlayıcıları gerekir. WSL’de DEB içeriği, bağlanan AppImage ve GNOME 50 Flatpak WebKit testini geçti. WebKit yardımcısı sistemde bulunmadığında AppImage doğrudan açılamadı. Fedora 44 kullanıcı alanı da WSL’de geçti. Bağımsız masaüstü testleri bekliyor.
+- **Mac** Intel ve Apple Silicon başlatıcısı çapraz derlendi ve incelendi. Gerçek Mac testi bekliyor. Swift ve Metal sürümü yalnızca kaynak kodu olarak sunuluyor. Sistem korumalarını açık tutun.
+- **Tarayıcı** Edge’de örnek verilerle iki dil ve iki temada 204 görünüm denetimi geçti. Hız ve fiziksel GPU uyumluluğu ayrıca sınanmalıdır.
 
-## Dosya inceleme ve hız testi
+## Paketi doğrula
 
-**Kendi modelim** tek parça GGUF v2/v3 başlığını ilk 128 MiB içinde inceler. Safetensors için önce dosyayı ardından doğru `config.json` dosyasını seçin. Özel mimarilerde elle giriş gerekebilir. Bu sonuç katalog raporundan ayrıdır.
+ZIP, imzası ve güvendiğiniz proje anahtarını aynı dizine koyun. SPKI DER SHA-256 parmak izi `1a152142f180aacf3508d5d66fc8200155ac12ec2918b1fc329682531187f717`.
 
-**Performans testi** bölümünde en çok 2 MiB boyutunda Ollama generate son JSON nesnesi veya llama-bench üretim dizisini seçin. Cihaz ve model ayarlarını doğruladıktan sonra ölçümü bağlayın. Dosya okuma testi model hızını ölçmez.
+[Model-Atlasi.zip](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip) · [Model-Atlasi.zip.sig](https://huntandharden.github.io/modelatlas/Model-Atlasi.zip.sig) · [ModelAtlas-public.pem](https://huntandharden.github.io/modelatlas/ModelAtlas-public.pem)
 
-Python 3.9+ ile `python dogrula.py "model.gguf"` dosyayı doğrular. `python benchmark.py --help` isteğe bağlı ölçüm seçeneklerini gösterir. Ölçüm için güvenilir yerel llama-bench ve doğru GGUF parçaları gerekir. Yardımcı yalnızca `RUN` yazdıktan sonra motoru çalıştırır.
+```sh
+openssl dgst -sha256 -verify ModelAtlas-public.pem -signature Model-Atlasi.zip.sig Model-Atlasi.zip
+```
 
-## Doğrulama ve gizlilik
+“Verified OK” sonucunu bekleyin. Arşivi çıkardıktan sonra SHA256.txt dosyasının bulunduğu klasörde çalıştırın.
 
-Paket içindeki [OKU.txt](OKU.txt) ve [doğrulama komutları](HOWTO.md#verify-the-package) ile imzayı ve dosya özetlerini kontrol edin. Projenin yayıncı anahtarını ayrı bir güvenilir kopyayla karşılaştırın. Bağımsız yayıncı sertifikası bulunmuyor.
+```sh
+openssl dgst -sha256 -verify ModelAtlas-public.pem -signature SHA256.txt.sig SHA256.txt
+```
 
-Kalıcı kayıt başlangıçta kapalıdır. Ayarlar üzerinden izin verirseniz 20 profile kadar kayıt tutabilirsiniz. Tarayıcıyı veya dosyanın konumunu değiştirmeden önce profilleri dışa aktarın. Tarayıcı verisini temizlemek indirilen dosyaları silmez. Herkese açık bir hata bildirimi göndermeden önce donanım ve profil bilgilerini kaldırın.
+Linux · `sha256sum -c SHA256.txt`
+
+macOS · `shasum -a 256 -c SHA256.txt`
+
+PowerShell
+
+```powershell
+Get-Content -LiteralPath .\SHA256.txt | ForEach-Object {
+    $expected, $file = $_ -split '  ', 2
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash -ne $expected) {
+        throw "Mismatch in $file"
+    }
+}
+```
+
+Anahtarı bağımsız bir kaynaktan doğrulayın. Proje imzaları dosyaların bu anahtara göre bütünlüğünü gösterir. Platform sertifikası yerine geçmez.
